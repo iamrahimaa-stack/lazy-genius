@@ -1,0 +1,56 @@
+export interface GameEntry {
+  id: string;
+  name: string;
+  url: string;
+  emoji?: string;
+  logo?: string;
+}
+
+export const GAMES: GameEntry[] = [
+  { id: 'wordle', name: 'Wordle', url: 'https://www.nytimes.com/games/wordle/index.html', logo: '/logos/wordle.png' },
+  { id: 'poople', name: 'Poople', url: 'https://poople.io' },
+  { id: 'connections', name: 'Connections', url: 'https://www.nytimes.com/games/connections', logo: '/logos/connections.png' },
+  { id: 'krillion', name: 'Krillion', url: 'https://krillion.io/' },
+  { id: 'globle', name: 'Globle', url: 'https://globle-game.com/game' },
+  { id: 'flagle', name: 'Flagle', url: 'https://www.flagle.io' },
+  { id: 'terradle', name: 'Terradle', url: 'https://www.terradle.com' },
+  { id: 'strands', name: 'Strands', url: 'https://www.nytimes.com/games/strands', logo: '/logos/strands.png' },
+  { id: 'spotle', name: 'Spotle', url: 'https://spotle.io' },
+  { id: 'minute-cryptic', name: 'Minute Cryptic', url: 'https://www.minutecryptic.com' },
+  { id: 'brandle', name: 'Brandle', url: 'https://www.brandle.today' },
+  { id: 'pricepoint', name: 'Pricepoint', url: 'https://pricepoint.gg' },
+  { id: 'contextle', name: 'Contextle', url: 'https://contextle.online' },
+  { id: 'metazooa', name: 'Metazooa', url: 'https://metazooa.com' },
+  { id: 'travle', name: 'Travle', url: 'https://travle.earth' },
+  { id: 'unwordle', name: 'Unwordle', url: 'https://unwordle.org' },
+  { id: 'ethnoguessr', name: 'Ethnoguessr', url: 'https://hbd.gg' },
+  { id: 'magnitudle', name: 'Magnitudle', url: 'https://magnitudle.com' },
+  { id: 'categories', name: 'Categories', url: 'https://categories.clevergoat.com' },
+  { id: 'mini-crossword', name: 'Mini Crossword', url: 'https://minicrossword.com' },
+  { id: 'feetle', name: 'Feetle', url: 'https://feetle.fun' },
+  { id: 'loldle', name: 'Loldle', url: 'https://loldle.net' },
+  { id: 'jeffgoldblumble', name: 'Jeffgoldblumble', url: 'https://jeffgoldblumle.com' },
+  { id: 'bored-button', name: 'Bored Button', url: 'https://www.boredbutton.com' },
+  { id: 'murdle', name: 'Murdle', url: 'https://murdle.com' },
+  { id: 'noilirk', name: 'Noilirk', url: 'https://noillirk.com' },
+  { id: 'maptap', name: 'Maptap', url: 'https://maptap.gg' },
+  { id: 'fibble', name: 'Fibble', url: 'https://fibble.xyz' },
+  { id: 'rngdle', name: 'Rngdle', url: 'https://www.rngdle.com' },
+  { id: 'dsmdle', name: 'Dsmdle', url: 'https://www.dsmdle.com' },
+  { id: 'chess', name: 'Chess', url: 'https://www.chess.com' },
+  { id: 'quordle', name: 'Quordle', url: 'https://www.merriam-webster.com/games/quordle', logo: '/logos/quordle.png' },
+  { id: 'duotrigordle', name: 'Duotrigordle', url: 'https://duotrigordle.com' },
+  { id: 'chainle', name: 'Chainle', url: 'https://chainle.io' },
+  { id: 'farflung', name: 'Farflung', url: 'https://farflung.game' },
+  { id: 'pokedoku', name: 'Pokedoku', url: 'https://pokedoku.com' },
+  { id: 'horsle', name: 'Horsle', url: 'https://horsle.org' },
+  { id: 'verityle', name: 'Verityle', url: 'https://dlegames.org/game/verityle' },
+  { id: 'costcodle', name: 'Costcodle', url: 'https://costcodle.com' },
+  { id: 'minecraftdle', name: 'Minecraftdle', url: 'https://minecraftdle.com' },
+  { id: 'enclose-horse', name: 'Enclose Horse', url: 'https://enclose.horse' },
+  { id: 'playfineprint', name: 'Playfineprint', url: 'https://playfineprint.com' },
+  { id: 'genshindle', name: 'Genshindle', url: 'https://us.genshindle.com' },
+  { id: 'squirtle', name: 'Squirtle', url: 'https://squirdle.fireblend.com' },
+  { id: 'pissle', name: 'Pissle', url: 'https://pissle.com' },
+  { id: 'larpmegle', name: 'Larpmegle', url: 'https://larpmegle.com' },
+];

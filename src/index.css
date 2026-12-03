@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="light"] {
+  --bg: #FFF1A8;
+  --ink: #0B7285;
+  --ink-outline: #064E5C;
+  --glass-fill: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(11, 114, 133, 0.55);
+  --glass-shadow: 0 6px 20px rgba(11, 114, 133, 0.15);
+  --hover-glow: rgba(11, 114, 133, 0.3);
+  --heading-shadow: 0 3px 0 #000000, 0 8px 18px rgba(0, 0, 0, 0.35);
+  --heart-1: #B2F0EA;
+  --heart-2: #7FDCD3;
+  --heart-3: #4DC4BC;
+  --heart-4: #1FA8A0;
+  --heart-5: #0B7285;
+  --heart-6: #0A5C6B;
+  --heart-7: #064E5C;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0A5C6B;
+  --ink: #FFE66D;
+  --ink-outline: #B38B00;
+  --glass-fill: rgba(255, 241, 168, 0.12);
+  --glass-border: rgba(255, 230, 109, 0.55);
+  --glass-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  --hover-glow: rgba(255, 230, 109, 0.35);
+  --heading-shadow: 0 3px 0 #000000, 0 8px 18px rgba(0, 0, 0, 0.35);
+  --heart-1: #FFF8D6;
+  --heart-2: #FFF1A8;
+  --heart-3: #FFE66D;
+  --heart-4: #FFD93D;
+  --heart-5: #F5C518;
+  --heart-6: #D9A900;
+  --heart-7: #B38B00;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-text-stroke: 0.6px var(--ink-outline);
+    paint-order: stroke fill;
+    font-family: 'Nunito', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      border-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  a,
+  button,
+  p,
+  span,
+  h1,
+  h2,
+  h3 {
+    -webkit-text-stroke: 0.6px var(--ink-outline);
+    paint-order: stroke fill;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      border-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+}
+
+.font-display {
+  font-family: 'Fredoka', ui-rounded, system-ui, sans-serif;
+}
+
+.heading-outlined-shadow {
+  -webkit-text-stroke: 4px var(--ink-outline);
+  paint-order: stroke fill;
+  text-shadow: var(--heading-shadow);
+}
+
+.app-surface {
+  background-color: var(--bg);
+  color: var(--ink);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* Floating hearts background layer */
+.hearts-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes heartFloat {
+  from {
+    transform: translate3d(0, 110vh, 0) rotate(var(--rot-start, 0deg));
+  }
+  to {
+    transform: translate3d(var(--drift, 0px), -20vh, 0) rotate(var(--rot-end, 0deg));
+  }
+}
+
+.heart-item {
+  position: absolute;
+  top: 0;
+  will-change: transform;
+  animation-name: heartFloat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  transition: color 300ms ease;
+}
+
+/* Theme toggle button fixed top-right */
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--glass-fill);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-text-stroke: 0px;
+  transition:
+    transform 200ms ease,
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+.theme-toggle:focus-visible {
+  transform: scale(1.1);
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Poki-inspired curated game grid */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 140px);
+  grid-auto-rows: 140px;
+  gap: 20px;
+  justify-content: center;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.tile-slot {
+  position: relative;
+  z-index: 1;
+}
+
+.tile-slot:hover,
+.tile-slot:focus-within {
+  z-index: 40;
+}
+
+/* Ensure at least 3 clean columns on narrow mobile viewports without horizontal overflow */
+@media (max-width: 500px) {
+  .games-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 12px;
+  }
+
+  .tile-slot {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (min-width: 501px) {
+  .tile-slot {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* Glassmorphism tile surface */
+.glass-tile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  background-color: var(--glass-fill);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+  transition:
+    transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+  transform: scale(1);
+  will-change: transform;
+}
+
+.glass-tile:hover,
+.glass-tile:focus-visible {
+  transform: scale(1.25);
+  box-shadow: 0 12px 28px var(--hover-glow);
+}
+
+.glass-tile:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Always-visible title below the centered 72x72 logo */
+.glass-tile-title {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink);
+  -webkit-text-stroke: 0.6px var(--ink-outline);
+  paint-order: stroke fill;
+  max-width: 120px;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.glass-tile:hover .glass-tile-title,
+.glass-tile:focus-visible .glass-tile-title {
+  white-space: normal;
+  text-overflow: clip;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+/* Glass popover/modal panel using exact design tokens */
+.glass-modal-backdrop {
+  background-color: var(--glass-fill);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.glass-modal {
+  border-radius: 24px;
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--glass-fill), var(--glass-fill));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.ink-control {
+  color: var(--ink);
+  background-color: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.ink-control:hover {
+  box-shadow: 0 4px 12px var(--hover-glow);
+}
+
+.ink-control:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-item {
+    animation-play-state: paused !important;
+  }
+
+  html,
+  body,
+  a,
+  button,
+  p,
+  span,
+  h1,
+  h2,
+  h3,
+  .app-surface,
+  .heart-item,
+  .theme-toggle,
+  .glass-tile,
+  .glass-tile-title,
+  .glass-modal-backdrop,
+  .glass-modal,
+  .ink-control {
+    transition: none !important;
+  }
+}

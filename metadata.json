@@ -1,0 +1,6 @@
+{
+  "name": "lazy genius",
+  "description": "Daily Games Hub — a curated playful directory of daily puzzle and game websites.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
